@@ -35,7 +35,10 @@ const STATUS_MAP: Record<
   under_maintenance: { severity: "none", status: "under_maintenance" },
 };
 
-function mapStatus(raw: string): { severity: SeverityLevel; status: StatusType } {
+function mapStatus(raw: string): {
+  severity: SeverityLevel;
+  status: StatusType;
+} {
   return STATUS_MAP[raw] ?? { severity: "none", status: "operational" };
 }
 

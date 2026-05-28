@@ -161,9 +161,8 @@ describe("listExternalComponentsBySlug", () => {
       ],
     });
 
-    const { service, supported, components } = await listExternalComponentsBySlug(
-      { slug: `${TEST_PREFIX}-list` },
-    );
+    const { service, supported, components } =
+      await listExternalComponentsBySlug({ slug: `${TEST_PREFIX}-list` });
     expect(service).not.toBeNull();
     expect(supported).toBe(true);
     expect(components).toHaveLength(2);

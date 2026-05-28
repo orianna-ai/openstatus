@@ -13,7 +13,10 @@ export function ServiceComponents({
   serviceName: string;
   days: number;
 }) {
-  const [data] = api.externalService.components.useSuspenseQuery({ slug, days });
+  const [data] = api.externalService.components.useSuspenseQuery({
+    slug,
+    days,
+  });
 
   if (!data.supported || data.components.length === 0) return null;
 

@@ -40,7 +40,9 @@ export async function listExternalComponentsByServiceId(args: {
 }): Promise<ExternalComponentListItem[]> {
   const { ctx, externalServiceId } = args;
   const db = ctx?.db ?? defaultDb;
-  const cutoff = new Date((args.now ?? new Date()).getTime() - COMPONENT_STALE_MS);
+  const cutoff = new Date(
+    (args.now ?? new Date()).getTime() - COMPONENT_STALE_MS,
+  );
 
   const rows = await db
     .select({

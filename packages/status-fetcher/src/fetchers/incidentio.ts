@@ -75,6 +75,9 @@ export class IncidentioFetcher implements StatusFetcher {
   fetchComponents(
     entry: StatusPageEntry,
   ): Effect.Effect<NormalizedComponent[], FetchError> {
-    return fetchAtlassianCompatibleComponents({ entry, fetcherName: this.name });
+    return fetchAtlassianCompatibleComponents({
+      entry,
+      fetcherName: this.name,
+    });
   }
 }
